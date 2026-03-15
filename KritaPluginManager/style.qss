@@ -1,0 +1,260 @@
+/* ---- Sidebar ---- */
+QFrame#sidebar {
+    border-right: 1px solid palette(mid);
+}
+QLabel#sidebarTitle {
+    font-size: 14px;
+    font-weight: bold;
+}
+QLabel#sidebarLogoIcon {
+    background-color: #1976D2;
+    border-radius: 8px;
+}
+QPushButton.navBtn {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: bold;
+}
+QPushButton.navBtn:checked {
+    background: palette(mid);
+}
+QPushButton.navBtn:!checked {
+    background: transparent;
+}
+QPushButton.navBtn:hover:!checked {
+    background: palette(midlight);
+}
+
+/* ---- Header ---- */
+QWidget#header {
+    border-bottom: 1px solid palette(mid);
+}
+
+/* ---- Search input ---- */
+QLineEdit#searchInput {
+    border: 1px solid palette(mid);
+    border-radius: 14px;
+    padding: 6px 14px;
+    background: palette(base);
+}
+QLineEdit#searchInput:focus {
+    border-color: palette(highlight);
+}
+
+/* ---- Primary button (pill) ---- */
+QPushButton#primaryBtn {
+    background-color: #1976D2;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 6px 16px;
+    font-weight: bold;
+}
+QPushButton#primaryBtn:hover { background-color: #1565C0; }
+QPushButton#primaryBtn:pressed { background-color: #0D47A1; }
+QPushButton#primaryBtn:disabled { background-color: #90CAF9; color: #e0e0e0; }
+
+/* ---- Danger button ---- */
+QPushButton#dangerBtn {
+    background-color: #D32F2F;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 6px 16px;
+    font-weight: bold;
+}
+QPushButton#dangerBtn:hover { background-color: #C62828; }
+QPushButton#dangerBtn:pressed { background-color: #B71C1C; }
+QPushButton#dangerBtn:disabled { background-color: #EF9A9A; }
+
+/* ---- Standard/tool buttons ---- */
+QPushButton.toolBtn {
+    border: 1px solid palette(mid);
+    border-radius: 6px;
+    padding: 5px 14px;
+    background: palette(button);
+}
+QPushButton.toolBtn:hover { background: palette(light); }
+QPushButton.toolBtn:disabled { color: palette(mid); }
+
+QPushButton.linkBtn {
+    border: none;
+    background: transparent;
+    padding: 2px 4px;
+    color: palette(text);
+    text-align: left;
+}
+QPushButton.linkBtn:hover {
+    color: #2196F3;
+}
+QPushButton.linkBtn:pressed {
+    color: #0D47A1;
+}
+QPushButton.linkBtn:disabled {
+    color: palette(mid);
+}
+
+/* ---- Icon buttons (small, in cards) ---- */
+QPushButton.iconBtn {
+    border: none;
+    border-radius: 6px;
+    padding: 4px 6px;
+    background: transparent;
+    font-size: 14px;
+}
+QPushButton.iconBtn:hover {
+    background: palette(midlight);
+}
+
+QPushButton.dangerIconBtn {
+    border: none;
+    border-radius: 6px;
+    padding: 4px 6px;
+    background: transparent;
+}
+QPushButton.dangerIconBtn:hover {
+    background: rgba(239, 83, 80, 0.1);
+}
+
+/* ---- Plugin card ---- */
+QFrame.pluginCard {
+    border: 1px solid palette(mid);
+    border-radius: 10px;
+    background: palette(base);
+}
+QFrame.pluginCard:hover {
+    border-color: palette(dark);
+}
+
+QLabel.pluginIcon {
+    border-radius: 10px;
+}
+
+QLabel.pluginDescription {
+    font-size: 13px;
+}
+
+/* Shared pill badge style */
+QLabel.updateBadge,
+QLabel#versionBadge {
+    min-height: 20px;
+    max-height: 20px;
+    border-radius: 10px;
+    padding: 0px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid palette(mid);
+}
+
+QLabel.updateBadge {
+    background-color: palette(midlight);
+    color: palette(highlight);
+}
+
+QLabel#versionBadge {
+    min-width: 46px;
+    padding: 0px 10px;
+    background-color: palette(midlight);
+    color: palette(text);
+}
+
+QWidget#detailBackdrop {
+    background-color: rgba(0, 0, 0, 120);
+}
+
+QFrame#detailGrip {
+    background: transparent;
+}
+
+QLabel#detailIcon {
+    border-radius: 8px;
+}
+
+QWidget#detailFooter {
+    border-top: 1px solid palette(mid);
+}
+
+/* ---- Detail panel (overlay) ---- */
+QFrame#detailPanel {
+    background: palette(window);
+    border-left: 1px solid palette(dark);
+}
+
+QTextBrowser#detailContent {
+    border: none;
+    background: transparent;
+    padding: 8px;
+}
+
+/* ---- Scroll area ---- */
+QScrollArea#pluginScroll {
+    border: none;
+    background: transparent;
+}
+
+/* ---- Tab buttons (install dialog) ---- */
+QPushButton.tabBtn {
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0px;
+    padding: 8px 16px;
+    background: transparent;
+    font-weight: bold;
+}
+QPushButton.tabBtn:checked {
+    border-bottom: 2px solid palette(highlight);
+}
+
+/* ---- Drop zone (install dialog file tab) ---- */
+QFrame#dropZone {
+    border: 2px dashed palette(mid);
+    border-radius: 10px;
+    background: palette(base);
+}
+QFrame#dropZone:hover {
+    border-color: palette(highlight);
+}
+QFrame#dropZone[dragOver="true"] {
+    border-color: palette(highlight);
+    border-style: solid;
+    background: palette(midlight);
+}
+
+QLabel#uploadIconCircle {
+    background-color: palette(midlight);
+    border-radius: 28px;
+}
+
+QFrame#urlInfoBox {
+    background: palette(midlight);
+    border-radius: 6px;
+}
+
+/* ---- URL input ---- */
+QLineEdit#urlInput {
+    border: 1px solid palette(mid);
+    border-radius: 6px;
+    padding: 8px 12px;
+    background: palette(base);
+}
+QLineEdit#urlInput:focus {
+    border-color: palette(highlight);
+}
+
+/* ---- Secondary text elements ---- */
+QLabel.secondaryText {
+    color: palette(mid);
+    font-size: 13px;
+}
+
+QLabel.secondaryTextSmall {
+    color: palette(mid);
+    font-size: 12px;
+}
+
+.hintText {
+    color: palette(mid);
+    font-size: 11px;
+}
