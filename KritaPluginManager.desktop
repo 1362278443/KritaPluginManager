@@ -3,6 +3,7 @@ Type=Service
 ServiceTypes=Krita/PythonPlugin
 X-KDE-Library=KritaPluginManager
 X-Python-2-Compatible=false
+X-Krita-Manual=manual.html
 X-KDE-PluginInfo-Version=1.0
 Name=Krita Plugin Manager
 Comment=Manage Krita Python plugins from git repositories

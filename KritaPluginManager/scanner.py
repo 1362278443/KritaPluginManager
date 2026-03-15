@@ -22,14 +22,16 @@ class PluginInfo:
     desktop_file: str    # absolute path to the .desktop file
     enabled: bool = False # Effective enabled state from Krita [python] settings
     manual: str = ""     # Contents of manual.html if it exists
+    manual_path: str = "" # Path to manual.html relative to plugin_dir
 
 
-def _parse_desktop(filepath: str) -> tuple[str, str, str, str, str]:
+def _parse_desktop(filepath: str) -> tuple[str, str, str, str, str, str]:
     """Read desktop metadata including plugin id used by Krita."""
     name = ""
     comment = ""
     version = ""
     source_url = ""
+    manual_path = ""
     plugin_id = Path(filepath).stem
     try:
         with open(filepath, "r", encoding="utf-8") as f:
@@ -67,9 +69,11 @@ def _parse_desktop(filepath: str) -> tuple[str, str, str, str, str]:
                     value = line.split("=", 1)[1].strip()
                     if value and not source_url:
                         source_url = value
+                elif line.startswith("X-Krita-Manual="):
+                    manual_path = line.split("=", 1)[1].strip()
     except OSError:
         pass
-    return name, comment, plugin_id, version, source_url
+    return name, comment, plugin_id, version, source_url, manual_path
 
 
 def _read_module_version(plugin_dir: Path) -> str:
@@ -183,8 +187,13 @@ def _read_enabled_from_kritarc(plugin_key: str):
     return None
 
 
-def _read_manual_content(plugin_dir: Path, plugin_name: str) -> str:
-    candidates = [
+def _read_manual_content(plugin_dir: Path, plugin_name: str, desktop_manual: str = "") -> tuple[str, str]:
+    candidates = []
+    
+    if desktop_manual:
+        candidates.append(plugin_dir / desktop_manual)
+
+    candidates += [
         plugin_dir / "manual.html",
         plugin_dir / f"{plugin_name}manual.html",
         plugin_dir / f"{plugin_name}_manual.html",
@@ -197,7 +206,7 @@ def _read_manual_content(plugin_dir: Path, plugin_name: str) -> str:
         if c.exists() and c.is_file():
             try:
                 with open(c, "r", encoding="utf-8") as f:
-                    return f.read()
+                    return f.read(), c.name
             except OSError:
                 pass
 
@@ -206,11 +215,11 @@ def _read_manual_content(plugin_dir: Path, plugin_name: str) -> str:
         if html.is_file():
             try:
                 with open(html, "r", encoding="utf-8") as f:
-                    return f.read()
+                    return f.read(), html.name
             except OSError:
                 pass
 
-    return ""
+    return "", ""
 
 
 def scan_plugins(pykrita_dir: str) -> list[PluginInfo]:
@@ -233,7 +242,7 @@ def scan_plugins(pykrita_dir: str) -> list[PluginInfo]:
         if not plugin_dir.is_dir():
             continue
 
-        display_name, description, plugin_id, desktop_version, source_url = _parse_desktop(str(desktop))
+        display_name, description, plugin_id, desktop_version, source_url, desktop_manual = _parse_desktop(str(desktop))
         detected_version = desktop_version or _read_module_version(plugin_dir)
         enabled_runtime = _read_enabled_from_krita_runtime(plugin_id)
         enabled_override = _read_enabled_from_kritarc(plugin_id)
@@ -243,7 +252,7 @@ def scan_plugins(pykrita_dir: str) -> list[PluginInfo]:
             enabled = enabled_override
         else:
             enabled = False
-        manual_content = _read_manual_content(plugin_dir, plugin_name)
+        manual_content, manual_filename = _read_manual_content(plugin_dir, plugin_name, desktop_manual)
 
         results.append(
             PluginInfo(
@@ -257,6 +266,7 @@ def scan_plugins(pykrita_dir: str) -> list[PluginInfo]:
                 desktop_file=str(desktop),
                 enabled=enabled,
                 manual=manual_content,
+                manual_path=manual_filename,
             )
         )
 

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual for Krita Plugin Manager</title>
+    <style>
+        :root {
+            --bg-color: #2b2b2b;
+            --text-color: #efefef;
+            --accent-color: #5c6bc0;
+            --link-color: #64b5f6;
+            --code-bg: #1e1e1e;
+            --border-color: #444;
+        }
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg-color: #ffffff;
+                --text-color: #212121;
+                --accent-color: #3f51b5;
+                --link-color: #1976d2;
+                --code-bg: #f5f5f5;
+                --border-color: #ddd;
+            }
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        h1, h2, h3 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        code {
+            background-color: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, border-box;
+        }
+        pre {
+            background-color: var(--code-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border-color);
+            margin: 2rem 0;
+        }
+        .note {
+            background-color: rgba(92, 107, 192, 0.1);
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Manual for Krita Plugin Manager</h1>
+    <p>This document provides a detailed manual for using the Krita Plugin Manager.</p>
+
+    <h2>1. Installation</h2>
+    <ol>
+        <li>Download the release <code>.zip</code> file of the Manager.</li>
+        <li>Open Krita.</li>
+        <li>Go to <strong>Tools > Scripts > Import Python Plugin...</strong> and select the downloaded <code>.zip</code> file.</li>
+        <li>Go to <strong>Settings > Configure Krita... > Python Plugin Manager</strong>.</li>
+        <li>Find "Krita Plugin Manager" in the list, enable the checkbox, and restart Krita if prompted.</li>
+    </ol>
+
+    <hr>
+
+    <h2>2. Accessing the Plugin Manager</h2>
+    <p>You can open the main manager dialog through the Krita menu:</p>
+    <p><strong>Tools > Scripts > Krita Plugin Manager</strong></p>
+    <p>When opened, the main dialog displays a list of installed Krita plugins. You will see columns for the plugin's status (Enabled/Disabled) and Name.</p>
+
+    <hr>
+
+    <h2>3. Operations</h2>
+    
+    <h3>3.1 Enabling and Disabling Plugins</h3>
+    <ul>
+        <li>Click the <strong>Checkbox</strong> next to any plugin to toggle it on or off. The state will update Krita's configuration (<code>kritarc</code>).</li>
+        <li>A restart of Krita may be required for changes to take full effect globally.</li>
+    </ul>
+
+    <h3>3.2 Installing New Plugins</h3>
+    <ul>
+        <li>Click on the <strong>Install</strong> button or icon in the toolbar.</li>
+        <li><strong>From Web</strong>: Check the "Web URL" option and input a link to a GitHub repository or a direct link to a plugin ZIP file. The manager will fetch and install it automatically.</li>
+        <li><strong>From File</strong>: Select "Local ZIP" and click Browse to choose a previously downloaded <code>.zip</code> file from your device.</li>
+    </ul>
+
+    <h3>3.3 Updating Existing Plugins</h3>
+    <ul>
+        <li>When selecting an installed plugin, right-click, or use the <strong>Update</strong> button.</li>
+        <li>The manager will fetch the latest version of the plugin automatically using the GitHub API or direct download links.</li>
+    </ul>
+
+    <h3>3.4 Removing Plugins</h3>
+    <ul>
+        <li>Select a plugin from the list.</li>
+        <li>Click the <strong>Delete</strong> (Trash) icon or choose <strong>Delete</strong> from the context menu.</li>
+        <li><strong>Note:</strong> This permanently removes the plugin files from the <code>pykrita</code> directory.</li>
+    </ul>
+
+    <hr>
+
+    <h2>4. Troubleshooting</h2>
+    <ul>
+        <li><strong>Network or Download Errors</strong>: Because the manager uses GitHub API and web requests, ensure Krita is not being blocked by a firewall and you are within GitHub API rate limits.</li>
+        <li><strong>Changes Not Reflecting</strong>: Many Krita plugins inject directly during the application startup process. Restarting Krita is the most reliable way to apply enabling/disabling of extensions.</li>
+    </ul>
+</body>
+</html>
